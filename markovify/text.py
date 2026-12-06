@@ -109,6 +109,7 @@ class Text:
             state_size=obj["state_size"],
             chain=Chain.from_json(obj["chain"]),
             parsed_sentences=obj.get("parsed_sentences"),
+            **kwargs,
         )
 
     @classmethod

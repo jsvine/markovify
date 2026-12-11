@@ -121,6 +121,8 @@ If you wish to combine models, do that first and then compile the result.
 
 Starting with `v0.7.2`, `markovify.Text` accepts two additional parameters: `well_formed` and `reject_reg`.
 
+The rejection pattern is checked against an ASCII transliteration of each sentence. For example, Unidecode turns `Здесь тихо.` into `Zdes' tikho.`, so the default filter rejects the sentence because it sees an apostrophe before a space. Sentences that pass the filter keep their original text.
+
 - Setting `well_formed = False` skips the step in which input sentences are rejected if they contain one of the 'bad characters' (i.e. `()[]'"`)
 
 - Setting `reject_reg` to a regular expression of your choice allows you change the input-sentence rejection pattern. This only applies if `well_formed` is True, and if the expression is non-empty.

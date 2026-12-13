@@ -277,7 +277,7 @@ class Text:
                 init_states = [(BEGIN,) * (self.state_size - word_count) + split]
 
             else:
-                init_states = self.find_init_states_from_chain(split)
+                init_states = self.find_init_states_from_chain(split).copy()
 
                 random.shuffle(init_states)
         else:

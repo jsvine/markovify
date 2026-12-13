@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 import markovify
 import os
 import operator
@@ -6,6 +7,14 @@ import operator
 
 def get_sorted(chain_json):
     return sorted(chain_json, key=operator.itemgetter(0))
+
+
+def test_non_strict_start_does_not_shuffle_cached_states():
+    model = markovify.NewlineText("First pick one.\nNext pick two.")
+    with patch("markovify.text.random.shuffle", list.reverse):
+        first = model.make_sentence_with_start("pick", strict=False, test_output=False)
+        second = model.make_sentence_with_start("pick", strict=False, test_output=False)
+    assert first == second
 
 
 class MarkovifyTestBase(unittest.TestCase):

@@ -12,7 +12,8 @@ def get_model_dict(thing):
             raise ValueError("Not implemented for compiled markovify.Chain")
         return thing.chain.model
     if isinstance(thing, list):
-        return dict(thing)
+        # JSON round trips turn the tuple states in Chain.to_json() into lists.
+        return {tuple(state): options for state, options in thing}
     if isinstance(thing, dict):
         return thing
 

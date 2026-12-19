@@ -1,3 +1,4 @@
+import json
 import unittest
 import markovify
 import os
@@ -37,6 +38,15 @@ class MarkovifyTest(unittest.TestCase):
     def test_combine_lists(self):
         _list = list(sherlock_model.chain.model.items())
         markovify.combine([_list, _list])
+
+    def test_combine_json_lists(self):
+        first = markovify.Chain([["one", "two"]], 2)
+        second = markovify.Chain([["one", "three"]], 2)
+        models = [json.loads(chain.to_json()) for chain in (first, second)]
+        combined = markovify.combine(models, weights=[2, 1])
+        expected = markovify.combine([first, second], weights=[2, 1])
+        assert isinstance(combined, list)
+        assert markovify.Chain.from_json(combined).model == expected.model
 
     def test_bad_types(self):
         with self.assertRaises(Exception):

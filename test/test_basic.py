@@ -8,6 +8,18 @@ def get_sorted(chain_json):
     return sorted(chain_json, key=operator.itemgetter(0))
 
 
+class SentenceSplitterTest(unittest.TestCase):
+    def test_multiple_spaces_before_continuation(self):
+        for separator in (" ", "  ", "\n\t"):
+            for continuation in ("she said.", "— she replied."):
+                text = '"Really?"' + separator + continuation
+                self.assertEqual(markovify.split_into_sentences(text), [text])
+
+        self.assertEqual(
+            markovify.split_into_sentences("Really?  Yes."), ["Really?", "Yes."]
+        )
+
+
 class MarkovifyTestBase(unittest.TestCase):
     __test__ = False
 

@@ -56,7 +56,7 @@ def split_into_sentences(text):
             [
                 r"([\w\.'’&\]\)]+[\.\?!])",  # A word that ends with punctuation
                 r"([‘’“”'\"\)\]]*)",  # Followed by optional quote/parens/etc
-                r"(\s+(?![a-z\-–—]))",  # Followed by whitespace + non-(lowercase/dash)
+                r"(\s+(?![\sa-z\-–—]))",  # Followed by whitespace + non-(lowercase/dash)
             ]
         ),
         re.U,

@@ -271,6 +271,16 @@ class Text:
 
         if word_count == self.state_size:
             init_states = [split]
+            if strict and split in self.chain.model:
+                state = (BEGIN,) * self.state_size
+                for word in split:
+                    choices = self.chain.model.get(state)
+                    if choices is not None and self.chain.compiled:
+                        choices = choices[0]
+                    if choices is None or word not in choices:
+                        init_states = []
+                        break
+                    state = state[1:] + (word,)
 
         elif 0 < word_count < self.state_size:
             if strict:

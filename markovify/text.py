@@ -54,8 +54,9 @@ class Text:
         self.state_size = state_size
 
         if self.retain_original:
-            self.parsed_sentences = parsed_sentences or list(
-                self.generate_corpus(input_text)
+            self.parsed_sentences = list(
+                parsed_sentences if parsed_sentences is not None
+                else self.generate_corpus(input_text)
             )
 
             # Rejoined text lets us assess the novelty of generated sentences

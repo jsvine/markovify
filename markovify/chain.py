@@ -14,7 +14,10 @@ def accumulate(iterable, func=operator.add):
     Via: https://docs.python.org/3/library/itertools.html#itertools.accumulate
     """
     it = iter(iterable)
-    total = next(it)
+    try:
+        total = next(it)
+    except StopIteration:
+        return
     yield total
     for element in it:
         total = func(total, element)
@@ -49,7 +52,7 @@ class Chain:
         self.compiled = (len(self.model) > 0) and (
             type(self.model[tuple([BEGIN] * state_size)]) == list
         )
-        if not self.compiled:
+        if not self.compiled and self.model:
             self.precompute_begin_state()
 
     def compile(self, inplace=False):
